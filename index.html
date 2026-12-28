@@ -8,11 +8,12 @@
   <!-- Social Link Preview Tags -->
   <meta property="og:title" content="Uthmaan Soobhany (@emperorchufbuilds)" />
   <meta property="og:description" content="Design. Build. Break. Improve." />
+  <meta property="og:image" content="logo.png" />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#09090b" />
 
-  <!-- Minimalist Inline SVG Favicon -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://w3.org viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%2318181b%22/><text x=%2250%22 y=%2268%22 font-size=%2254%22 font-family=%22sans-serif%22 font-weight=%22bold%22 fill=%22%23fafafa%22 text-anchor=%22middle%22>U</text></svg>" />
+  <!-- Uses your uploaded logo.png as the browser tab icon -->
+  <link rel="icon" type="image/png" href="logo.png" />
 
   <style>
     :root {
@@ -91,11 +92,10 @@
     .crosshair.bl { bottom: 0; left: 0; }
     .crosshair.br { bottom: 0; right: 0; }
 
-    /* Top Utility Buttons (QR & Share) */
+    /* Top Utility Button (Share Only) */
     .top-actions {
       display: flex;
       justify-content: flex-end;
-      gap: 8px;
       margin-bottom: 16px;
       opacity: 0;
       animation: fadeUp 0.5s ease forwards;
@@ -122,11 +122,11 @@
       background: var(--surface-hover);
     }
 
-    /* Avatar with Decorative Orbit Ring */
+    /* Logo Avatar with Decorative Orbit Ring */
     .avatar-wrap {
       position: relative;
-      width: 84px;
-      height: 84px;
+      width: 92px;
+      height: 92px;
       margin: 0 auto 16px;
       display: flex;
       align-items: center;
@@ -144,22 +144,16 @@
       animation: spinSlow 28s linear infinite;
     }
 
-    .avatar {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      background: linear-gradient(145deg, #27272a, #121215);
-      border: 1px solid #3f3f46;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.35rem;
-      font-weight: 600;
-      letter-spacing: -0.03em;
-      color: var(--text);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    .avatar-logo {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      object-fit: cover;
+      border: 1px solid #27272a;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
       position: relative;
       z-index: 1;
+      background-color: #0e1116;
     }
 
     .header {
@@ -269,47 +263,6 @@
       animation: fadeUp 0.5s ease 0.35s forwards;
     }
 
-    /* QR Modal */
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.82);
-      backdrop-filter: blur(6px);
-      justify-content: center;
-      align-items: center;
-      padding: 24px;
-      z-index: 50;
-    }
-    .modal.open { display: flex; }
-    .modal-box {
-      background: #121215;
-      border: 1px solid #27272a;
-      border-radius: 16px;
-      padding: 24px;
-      text-align: center;
-      max-width: 300px;
-      width: 100%;
-    }
-    .modal-box img {
-      width: 200px;
-      height: 200px;
-      border-radius: 10px;
-      background: #fff;
-      padding: 10px;
-      margin: 16px 0;
-    }
-    .close-btn {
-      background: #27272a;
-      color: var(--text);
-      border: none;
-      padding: 10px 18px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      cursor: pointer;
-      width: 100%;
-    }
-
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
@@ -336,11 +289,6 @@
     <svg class="crosshair br" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0v12M0 6h12" stroke="currentColor" stroke-width="1"/></svg>
 
     <div class="top-actions">
-      <button class="icon-btn" onclick="openQR()" title="Show QR Code" aria-label="Show QR Code">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zm4 4h3v3h-3zm-4 3h3"/>
-        </svg>
-      </button>
       <button class="icon-btn" id="shareBtn" onclick="sharePage()" title="Share Page" aria-label="Share Page">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/>
@@ -348,12 +296,12 @@
       </button>
     </div>
 
-    <!-- Monogram with Rotating Technical Ring -->
+    <!-- Brand Logo with Rotating Technical Ring -->
     <div class="avatar-wrap">
       <svg class="avatar-ring" viewBox="0 0 100 100" aria-hidden="true">
         <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6" />
       </svg>
-      <div class="avatar">US</div>
+      <img class="avatar-logo" src="logo.png" alt="EmperorChufBuilds Logo" />
     </div>
 
     <header class="header">
@@ -399,15 +347,6 @@
     <footer>&copy; 2026 Uthmaan Soobhany</footer>
   </main>
 
-  <!-- Instant QR Modal -->
-  <div class="modal" id="qrModal" onclick="if(event.target===this)closeQR()">
-    <div class="modal-box">
-      <p style="font-weight:600; font-size:0.95rem;">Scan to Connect</p>
-      <img id="qrImg" alt="QR Code" />
-      <button class="close-btn" onclick="closeQR()">Close</button>
-    </div>
-  </div>
-
   <script>
     // Subtle cursor spotlight on cards
     document.querySelectorAll('.link-card').forEach(card => {
@@ -418,14 +357,6 @@
       });
     });
 
-    function openQR() {
-      const url = encodeURIComponent(window.location.href);
-      document.getElementById('qrImg').src = `https://qrserver.com{url}`;
-      document.getElementById('qrModal').classList.add('open');
-    }
-    function closeQR() {
-      document.getElementById('qrModal').classList.remove('open');
-    }
     async function sharePage() {
       try {
         if (navigator.share) {
