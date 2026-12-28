@@ -8,12 +8,11 @@
   <!-- Social Link Preview Tags -->
   <meta property="og:title" content="Uthmaan Soobhany (@emperorchufbuilds)" />
   <meta property="og:description" content="Design. Build. Break. Improve." />
-  <meta property="og:image" content="logo.png" />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#09090b" />
 
-  <!-- Browser Tab Favicon -->
-  <link rel="icon" type="image/png" href="logo.png" />
+  <!-- Fixed Minimalist Inline SVG Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://w3.org viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%2318181b%22/><text x=%2250%22 y=%2268%22 font-size=%2254%22 font-family=%22sans-serif%22 font-weight=%22bold%22 fill=%22%23fafafa%22 text-anchor=%22middle%22>U</text></svg>" />
 
   <style>
     :root {
@@ -74,7 +73,7 @@
       text-align: center;
       position: relative;
       z-index: 1;
-      padding: 20px 16px;
+      padding: 24px 16px;
     }
 
     /* Decorative Engineering Corner Crosshairs */
@@ -96,7 +95,7 @@
     .top-actions {
       display: flex;
       justify-content: flex-end;
-      margin-bottom: 16px;
+      margin-bottom: 20px;
       opacity: 0;
       animation: fadeUp 0.5s ease forwards;
     }
@@ -122,48 +121,14 @@
       background: var(--surface-hover);
     }
 
-    /* Logo Avatar with Decorative Orbit Ring */
-    .avatar-wrap {
-      position: relative;
-      width: 92px;
-      height: 92px;
-      margin: 0 auto 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      animation: fadeUp 0.5s ease 0.05s forwards;
-    }
-
-    .avatar-ring {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      color: #3f3f46;
-      animation: spinSlow 28s linear infinite;
-    }
-
-    .avatar-logo {
-      width: 72px;
-      height: 72px;
-      border-radius: 18px;
-      object-fit: cover;
-      border: 1px solid #27272a;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
-      position: relative;
-      z-index: 1;
-      background-color: #0e1116;
-    }
-
     .header {
       margin-bottom: 28px;
       opacity: 0;
-      animation: fadeUp 0.5s ease 0.1s forwards;
+      animation: fadeUp 0.5s ease 0.08s forwards;
     }
 
     h1 {
-      font-size: 1.5rem;
+      font-size: 1.55rem;
       font-weight: 600;
       letter-spacing: -0.02em;
       margin-bottom: 4px;
@@ -217,6 +182,9 @@
       border: 1px solid var(--border);
       font-size: 0.95rem;
       font-weight: 500;
+      font-family: inherit;
+      width: 100%;
+      cursor: pointer;
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
       opacity: 0;
     }
@@ -233,9 +201,10 @@
     }
     .link-card:hover::before { opacity: 1; }
 
-    .link-card:nth-child(1) { animation: fadeUp 0.5s ease 0.15s forwards; }
-    .link-card:nth-child(2) { animation: fadeUp 0.5s ease 0.22s forwards; }
-    .link-card:nth-child(3) { animation: fadeUp 0.5s ease 0.29s forwards; }
+    .link-card:nth-child(1) { animation: fadeUp 0.5s ease 0.14s forwards; }
+    .link-card:nth-child(2) { animation: fadeUp 0.5s ease 0.21s forwards; }
+    .link-card:nth-child(3) { animation: fadeUp 0.5s ease 0.28s forwards; }
+    .link-card:nth-child(4) { animation: fadeUp 0.5s ease 0.35s forwards; }
 
     .link-card:hover {
       background: var(--surface-hover);
@@ -246,12 +215,13 @@
     .link-card.ig:hover { border-color: rgba(225, 48, 108, 0.5); box-shadow: 0 4px 20px rgba(225, 48, 108, 0.12); }
     .link-card.yt:hover { border-color: rgba(255, 0, 0, 0.5); box-shadow: 0 4px 20px rgba(255, 0, 0, 0.12); }
     .link-card.tt:hover { border-color: rgba(0, 242, 254, 0.45); box-shadow: 0 4px 20px rgba(0, 242, 254, 0.1); }
+    .link-card.em:hover { border-color: rgba(56, 189, 248, 0.5); box-shadow: 0 4px 20px rgba(56, 189, 248, 0.12); }
 
     .link-left { display: flex; align-items: center; gap: 14px; position: relative; z-index: 1; }
     .icon { width: 20px; height: 20px; fill: currentColor; color: var(--muted); transition: color 0.2s ease; }
     .link-card:hover .icon { color: var(--text); }
 
-    .arrow { color: var(--muted); font-size: 0.95rem; transition: transform 0.2s ease, color 0.2s ease; position: relative; z-index: 1; }
+    .arrow { color: var(--muted); font-size: 0.9rem; transition: transform 0.2s ease, color 0.2s ease; position: relative; z-index: 1; }
     .link-card:hover .arrow { color: var(--text); transform: translateX(3px); }
 
     footer {
@@ -260,7 +230,7 @@
       color: #52525b;
       letter-spacing: 0.02em;
       opacity: 0;
-      animation: fadeUp 0.5s ease 0.35s forwards;
+      animation: fadeUp 0.5s ease 0.42s forwards;
     }
 
     @keyframes fadeUp {
@@ -270,10 +240,6 @@
     @keyframes fadeIn {
       from { opacity: 0; }
       to { opacity: 1; }
-    }
-    @keyframes spinSlow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
     }
   </style>
 </head>
@@ -294,14 +260,6 @@
           <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/>
         </svg>
       </button>
-    </div>
-
-    <!-- Brand Logo with Rotating Technical Ring -->
-    <div class="avatar-wrap">
-      <svg class="avatar-ring" viewBox="0 0 100 100" aria-hidden="true">
-        <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6" />
-      </svg>
-      <img class="avatar-logo" src="./logo.png" alt="EmperorChufBuilds Logo" />
     </div>
 
     <header class="header">
@@ -342,6 +300,17 @@
         </span>
         <span class="arrow">&rarr;</span>
       </a>
+
+      <!-- Obfuscated Email Button (Copies & Opens Mail App) -->
+      <button type="button" class="link-card em" id="emailBtn" onclick="contactEmail()">
+        <span class="link-left">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span id="emailLabel">Email</span>
+        </span>
+        <span class="arrow" id="emailArrow">&rarr;</span>
+      </button>
     </nav>
 
     <footer>&copy; 2026 Uthmaan Soobhany</footer>
@@ -356,6 +325,27 @@
         card.style.setProperty('--y', `${e.clientY - rect.top}px`);
       });
     });
+
+    // Assembles email on click to prevent scraper bots + copies to clipboard
+    async function contactEmail() {
+      const user = 'emperor.chuf';
+      const domain = 'gmail.com';
+      const addr = `${user}@${domain}`;
+
+      try {
+        await navigator.clipboard.writeText(addr);
+        const label = document.getElementById('emailLabel');
+        const arrow = document.getElementById('emailArrow');
+        label.textContent = 'Copied to Clipboard';
+        arrow.textContent = '✓';
+        setTimeout(() => {
+          label.textContent = 'Email';
+          arrow.innerHTML = '&rarr;';
+        }, 2000);
+      } catch (err) {}
+
+      window.location.href = `mailto:${addr}`;
+    }
 
     async function sharePage() {
       try {
